@@ -1,0 +1,61 @@
+{
+  "name": "actitrack",
+  "version": "0.1.0",
+  "buildDate": "2026-05-05",
+  "description": "ActiTrack - Activity tracking software for video recordings (v0.1.0)",
+  "private": true,
+  "main": "electron/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"vite --port 5178\" \"cross-env VITE_DEV_SERVER_URL=http://localhost:5178 electron .\"",
+    "build": "vite build",
+    "preview": "vite preview",
+    "pack": "npx electron-builder --dir",
+    "dist": "npx electron-builder",
+    "release:build": "node scripts/release-build.js"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^40.0.0",
+    "typescript": "^5.5.4",
+    "vite": "^7.3.1"
+  },
+  "build": {
+    "appId": "com.actitrack.app",
+    "productName": "ActiTrack",
+    "artifactName": "actitrack_${version}_${arch}_${os}.${ext}",
+    "icon": "build/icon.png",
+    "files": [
+      "dist/**",
+      "electron/**"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "build/icon.png"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
